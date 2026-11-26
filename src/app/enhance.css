@@ -158,29 +158,6 @@
   }
 }
 
-/* ── 05 Model explorer: full width ─────────────────────── */
-.model-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px 48px;
-  flex-wrap: wrap;
-  margin-bottom: clamp(28px, 4vw, 48px);
-}
-.model-head .lede {
-  margin: 0 0 6px;
-  max-width: 40ch;
-}
-.model-wide {
-  max-width: 1560px;
-  margin: 0 auto;
-  padding: 0 var(--gutter);
-}
-.section-model .model-stage {
-  border-radius: 22px;
-  box-shadow: 0 60px 120px -50px rgba(0, 0, 0, 0.9);
-}
-
 /* ── 06 Report on a light section ─────────────────────── */
 .section-light {
   background: linear-gradient(180deg, #efeee9, #e4e2dc);
@@ -444,5 +421,98 @@
 @media (hover: none), (pointer: coarse) {
   .scan-cursor {
     display: none;
+  }
+}
+
+/* ── 02 Why slider, laptop/desktop: numbered markers on the car, findings listed underneath (labels on the image overlapped) ── */
+@media (min-width: 761px) {
+  .dmg-tag > span {
+    display: none;
+  }
+  .dmg-tag i {
+    width: 24px;
+    height: 24px;
+    font-size: 11.5px;
+    background: rgba(8, 9, 11, 0.82);
+  }
+  .dmg-legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 0 28px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dmg-legend li {
+    display: grid;
+    grid-template-columns: 26px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .dmg-legend i {
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    font-style: normal;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .dmg-legend li.bad i {
+    color: #ff6b6b;
+  }
+  .dmg-legend li.warn i {
+    color: #ffc24b;
+  }
+  .dmg-legend b {
+    font-weight: 500;
+    color: #e6e8eb;
+  }
+  .dmg-legend span {
+    font-family: var(--f-mono);
+    font-size: 11.5px;
+    color: #a9aeb7;
+    text-align: right;
+  }
+}
+
+/* ── 01 Hero, laptop/desktop: car sits below the buttons, readouts smaller and outside the car body ── */
+@media (min-width: 761px) {
+  .hero-car {
+    width: min(800px, 58vw, 72svh);
+    margin-top: -40px;
+  }
+  .hero-tag-card {
+    min-width: 0;
+    padding: 7px 11px;
+    border-radius: 10px;
+  }
+  .hero-tag-card b {
+    font-size: 12.5px;
+  }
+  .hero-tag-card span {
+    font-size: 10.5px;
+  }
+  .t-engine .hero-tag-card {
+    right: 120px;
+    top: -34px;
+  }
+  .t-elec .hero-tag-card {
+    left: auto;
+    right: -300px;
+    top: -110px;
+  }
+  .t-elec .hero-tag-card::before {
+    display: none;
+  }
+  .t-brake .hero-tag-card {
+    right: 190px;
+    top: -6px;
   }
 }

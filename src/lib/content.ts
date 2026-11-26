@@ -22,13 +22,16 @@ export function waLink(message: string) {
 export const defaultWaMessage = `Hi PDI Pro, I'd like to book a pre-delivery inspection in ${site.city}.`;
 
 export const nav = [
-  { href: "#top", label: "Home" },
-  { href: "#why", label: "Why PDI" },
-  { href: "#process", label: "Our Process" },
-  { href: "#services", label: "Services" },
-  { href: "#model", label: "Technology" },
-  { href: "#about", label: "About" },
+  { href: "/", label: "Home" },
+  { href: "/how-it-works", label: "How it works" },
+  { href: "/sample-report", label: "Sample report" },
+  { href: "/guides", label: "Guides" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
+
+// PLACEHOLDER: real working hours.
+export const hours = "Every day, 8 am to 8 pm";
 
 // PLACEHOLDER figures from the design: replace with real numbers.
 export const stats = [
