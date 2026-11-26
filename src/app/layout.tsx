@@ -4,6 +4,7 @@ import "./globals.css";
 import "./creative.css";
 import "./premium.css";
 import "./mobile.css";
+import "./enhance.css";
 
 // Archivo for everything: wide axis for headlines (automotive, engineered), normal width for body. Geist Mono for data and labels.
 const archivo = Archivo({ variable: "--font-display", subsets: ["latin"], axes: ["wdth"] });

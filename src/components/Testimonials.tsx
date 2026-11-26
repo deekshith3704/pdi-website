@@ -57,6 +57,12 @@ export default function Testimonials() {
                 <small>{r.city}</small>
               </span>
             </div>
+            <p className="testi-find">
+              <span className="testi-car">
+                <Icon name="car" size={14} /> {r.car}
+              </span>
+              <span className={`testi-flag ${r.find === "All clear" ? "ok" : ""}`}>{r.find}</span>
+            </p>
           </li>
         ))}
       </ul>

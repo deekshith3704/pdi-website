@@ -45,11 +45,56 @@ export const steps = [
 ];
 
 export const services = [
-  { img: "/assets/part-engine.png", title: "Mechanical Check", text: "Engine, transmission, fluids, belts and mounts." },
-  { img: "/assets/part-battery.png", title: "Electrical & Electronics", text: "OBD scan, battery, wiring, sensors, infotainment." },
-  { img: "/assets/part-door.png", title: "Exterior Inspection", text: "Paint depth, panel gaps, glass and seals." },
-  { img: "/assets/part-seat.png", title: "Interior Inspection", text: "Seats, trims, AC, controls and every switch." },
-  { img: "/assets/part-brake.png", title: "Safety & Compliance", text: "Brakes, tyres, lights, airbags and belts." },
+  {
+    img: "/assets/part-engine.png",
+    title: "Mechanical Check",
+    text: "Engine, transmission, fluids, belts and mounts.",
+    checks: ["Oil, coolant & brake fluid levels", "Leaks at gaskets & hoses", "Belts, mounts & idle quality", "Gear shifts & clutch bite"],
+  },
+  {
+    img: "/assets/part-battery.png",
+    title: "Electrical & Electronics",
+    text: "OBD scan, battery, wiring, sensors, infotainment.",
+    checks: ["OBD scan for stored codes", "Battery date & health", "Every light, sensor & camera", "Infotainment, USB & speakers"],
+  },
+  {
+    img: "/assets/part-door.png",
+    title: "Exterior Inspection",
+    text: "Paint depth, panel gaps, glass and seals.",
+    checks: ["Paint thickness, every panel", "Panel gaps & repaint signs", "Glass date codes & chips", "Door seals & rubber beading"],
+  },
+  {
+    img: "/assets/part-seat.png",
+    title: "Interior Inspection",
+    text: "Seats, trims, AC, controls and every switch.",
+    checks: ["Seat stitching & adjusters", "AC cooling & blower speeds", "Roof liner & trim fit", "Every switch & window"],
+  },
+  {
+    img: "/assets/part-brake.png",
+    title: "Safety & Compliance",
+    text: "Brakes, tyres, lights, airbags and belts.",
+    checks: ["Brake pads & disc surface", "DOT date on all 5 tyres", "Airbag & ABS warnings", "Seat belts & child locks"],
+  },
+];
+
+/** Scrolls past in the "150+" band: a sample of the real checklist. */
+export const checkpointTicker = [
+  "Paint thickness",
+  "OBD fault codes",
+  "Tyre DOT date",
+  "Panel gaps",
+  "Battery date",
+  "VIN & odometer",
+  "AC cooling",
+  "Brake pads",
+  "Glass codes",
+  "Wheel alignment",
+  "Airbag light",
+  "Underbody rust",
+  "Door seals",
+  "Fluid levels",
+  "Infotainment",
+  "Spare & toolkit",
 ];
 
 export type PartKey = "interior" | "electronics" | "body" | "engine" | "brakes" | "tyres";
@@ -73,11 +118,11 @@ export const features = [
 
 // PLACEHOLDER reviews from the design: replace with real customer reviews before launch.
 export const reviews = [
-  { quote: "Found multiple issues that the dealer missed. Really saved me from future problems!", name: "Rohit S.", city: "Hyderabad" },
-  { quote: "Very professional and detailed report. Highly recommended!", name: "Ananya K.", city: "Hyderabad" },
-  { quote: "The 3D inspection report made it so easy to understand.", name: "Vikram M.", city: "Hyderabad" },
-  { quote: "They checked the paint on every panel and caught a repainted bumper. Dealer fixed it before delivery.", name: "Sneha R.", city: "Hyderabad" },
-  { quote: "Booked on WhatsApp in the morning, inspector was at the showroom by noon.", name: "Arjun P.", city: "Hyderabad" },
+  { quote: "Found multiple issues that the dealer missed. Really saved me from future problems!", name: "Rohit S.", city: "Hyderabad", car: "Hyundai Creta", find: "Stored OBD code" },
+  { quote: "Very professional and detailed report. Highly recommended!", name: "Ananya K.", city: "Hyderabad", car: "Tata Nexon EV", find: "Tyres 11 months old" },
+  { quote: "The 3D inspection report made it so easy to understand.", name: "Vikram M.", city: "Hyderabad", car: "Mahindra XUV700", find: "Panel gap, tailgate" },
+  { quote: "They checked the paint on every panel and caught a repainted bumper. Dealer fixed it before delivery.", name: "Sneha R.", city: "Hyderabad", car: "Kia Seltos", find: "Repainted bumper" },
+  { quote: "Booked on WhatsApp in the morning, inspector was at the showroom by noon.", name: "Arjun P.", city: "Hyderabad", car: "Maruti Grand Vitara", find: "All clear" },
 ];
 
 export const plans = [

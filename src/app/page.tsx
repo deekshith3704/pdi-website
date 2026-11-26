@@ -10,8 +10,10 @@ import ReportTablet from "@/components/ReportTablet";
 import LazyVideo from "@/components/LazyVideo";
 import Testimonials from "@/components/Testimonials";
 import BookingForm, { WaIcon } from "@/components/BookingForm";
+import MotionGate from "@/components/MotionGate";
+import ScanCursor from "@/components/ScanCursor";
 import type { PartKey } from "@/lib/content";
-import { defaultWaMessage, faqs, features, nav, plans, services, site, stats, waLink } from "@/lib/content";
+import { checkpointTicker, defaultWaMessage, faqs, features, nav, plans, services, site, stats, waLink } from "@/lib/content";
 
 const rupee = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
@@ -20,11 +22,11 @@ const A = {
   xray: "/assets/model-xray.jpg",
   modelCar: "/assets/report-car.jpg",
   whyClean: "/assets/why-clean.jpg",
-  roadVideo: "/assets/road-loop-v2.mp4", // rendered in Blender (design/pdi-scenes.blend, scene "Road")
+  roadVideo: "/assets/road-loop-v3.mp4", // Blender render (design/pdi-scenes.blend, scene "Road"), stops cut out so the car never halts
   roadPoster: "/assets/road-poster-v2.jpg",
-  techVideo: "/assets/tech-portrait-v2.mp4",
+  techVideo: "/assets/tech-portrait-v3.mp4",
   techPoster: "/assets/tech-portrait-v2.jpg",
-  ctaVideo: "/assets/cta-drive-v2.mp4",
+  ctaVideo: "/assets/cta-drive-v3.mp4",
   ctaPoster: "/assets/cta-drive-v2.jpg",
 };
 
@@ -72,7 +74,7 @@ export default function Home() {
         {/* ───────────── 01 HERO ───────────── */}
         <section className="hero" id="top">
           <div className="hero-stage" aria-hidden="true">
-            <Image src={A.stage} alt="" fill priority sizes="100vw" />
+            <Image src={A.stage} alt="" fill loading="eager" fetchPriority="low" sizes="100vw" />
           </div>
 
           <div className="wrap hero-copy" data-enter>
@@ -203,27 +205,61 @@ export default function Home() {
                   </div>
                   <span className="svc-num">{String(i + 1).padStart(2, "0")}</span>
                   <h3>{s.title}</h3>
-                  <p>{s.text}</p>
+                  <p className="svc-text">{s.text}</p>
+                  <ul className="svc-checks" aria-label={`${s.title} checkpoints`}>
+                    {s.checks.map((c) => (
+                      <li key={c}>
+                        <Icon name="check" size={12} stroke={2.4} /> {c}
+                      </li>
+                    ))}
+                  </ul>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ───────────── 05 INTERACTIVE CAR ───────────── */}
-        <section className="section" id="model">
-          <div className="wrap model-grid">
-            <div className="model-copy">
+        {/* ───────────── 150+ BAND ───────────── */}
+        <section className="big-number" aria-label="150+ checkpoints">
+          <div className="wrap big-number-inner">
+            <p className="big-number-figure" aria-hidden="true">
+              150<span>+</span>
+            </p>
+            <p className="big-number-copy">
+              checkpoints on every car.
+              <br />
+              <b>Every one photographed.</b>
+            </p>
+          </div>
+          <div className="ticker" aria-hidden="true">
+            <div className="ticker-track">
+              {[0, 1].map((k) => (
+                <ul key={k}>
+                  {checkpointTicker.map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ───────────── 05 INTERACTIVE CAR (full width) ───────────── */}
+        <section className="section section-model" id="model">
+          <div className="wrap model-head">
+            <div>
               <Eyebrow n="05">Explore the inspection</Eyebrow>
               <h2>Tap any part to see what we check.</h2>
-              <p className="lede">Six systems, 150+ checkpoints. Every finding is photographed, graded and added to your report.</p>
             </div>
+            <p className="lede">Six systems, 150+ checkpoints. Every finding is photographed, graded and added to your report.</p>
+          </div>
+          <div className="model-wide">
             <ModelExplorer src={A.modelCar} zooms={zooms} />
           </div>
         </section>
 
         {/* ───────────── 06 SAMPLE REPORT ───────────── */}
-        <section className="section" id="report">
+        <section className="section section-light" id="report">
           <div className="wrap report-grid">
             <div className="report-copy">
               <Eyebrow n="06">Sample PDI report</Eyebrow>
@@ -391,7 +427,13 @@ export default function Home() {
             · <a href={`mailto:${site.email}`}>{site.email}</a>
           </p>
         </div>
+        <p className="footer-mark" aria-hidden="true">
+          PDI<span>PRO</span>
+        </p>
       </footer>
+
+      <MotionGate />
+      <ScanCursor />
 
       <div className="mobile-bar">
         <a href="#book" className="btn btn-white">

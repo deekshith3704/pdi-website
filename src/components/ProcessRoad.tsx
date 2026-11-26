@@ -5,13 +5,16 @@ import { steps } from "@/lib/content";
 
 /**
  * 3D road rendered in Blender (design/pdi-scenes.blend, scene "Road").
- * The car stops at four points; their screen positions and arrival times come from that render.
+ * The car drives the whole road without stopping (road-loop-v3.mp4 is the v2 render with the
+ * four stops cut out). Positions are where it passes each step; `at` is when, in the v3 timeline.
+ * Each step glows ("now") for PASS seconds as the car drives past, and stays lit until the loop restarts.
  */
+const PASS = 0.6;
 const STOPS = [
-  { x: 12.4, y: 66.87, at: 1.71, leave: 2.58 },
-  { x: 40.73, y: 71.78, at: 4.29, leave: 5.21 },
-  { x: 62.66, y: 48.46, at: 6.92, leave: 7.79 },
-  { x: 88.85, y: 35.77, at: 9.5, leave: 10.42 },
+  { x: 12.4, y: 66.87, at: 1.71 },
+  { x: 40.73, y: 71.78, at: 3.46 },
+  { x: 62.66, y: 48.46, at: 5.21 },
+  { x: 88.85, y: 35.77, at: 6.96 },
 ];
 
 export default function ProcessRoad({ video, poster }: { video: string; poster: string }) {
@@ -70,12 +73,21 @@ export default function ProcessRoad({ video, poster }: { video: string; poster: 
         if (t >= s.at - 0.05) n = i;
       });
       setReached((prev) => (prev === n ? prev : n));
-      const k = STOPS.findIndex((st) => t >= st.at - 0.05 && t <= st.leave);
+      const k = STOPS.findIndex((st) => t >= st.at - 0.15 && t <= st.at + PASS);
       setStopped((prev) => (prev === k ? prev : k));
+      raf = v.paused ? 0 : requestAnimationFrame(tick);
+    };
+    // Only poll while the video is actually playing (it pauses off-screen).
+    const start = () => {
+      cancelAnimationFrame(raf);
       raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    v.addEventListener("play", start);
+    start();
+    return () => {
+      cancelAnimationFrame(raf);
+      v.removeEventListener("play", start);
+    };
   }, [load]);
 
   return (

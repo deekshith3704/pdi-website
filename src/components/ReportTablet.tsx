@@ -92,7 +92,7 @@ export default function ReportTablet({ car, thumbs }: { car: string; thumbs: str
             </li>
           ))}
         </ul>
-        <div className="tb-thumbs">
+        <div className={`tb-thumbs ${done ? "in" : ""}`}>
           {thumbs.map((t, i) => (
             <div key={t} className={i === 0 ? "flag" : ""}>
               <Image src={t} alt="" fill sizes="(max-width: 760px) 30vw, 180px" />
