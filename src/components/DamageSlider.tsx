@@ -34,6 +34,7 @@ export default function DamageSlider({ clean, flaws }: { clean: string; flaws: s
   }, [seen, touched]);
 
   return (
+    <div className="dmg-wrap">
     <div className="dmg" ref={ref} style={{ ["--pos" as string]: `${pos}%` }}>
       <div className="dmg-layer">
         <Image src={clean} alt="New SUV as it looks on the showroom floor" fill sizes="(max-width: 1080px) 100vw, 60vw" />
@@ -42,9 +43,13 @@ export default function DamageSlider({ clean, flaws }: { clean: string; flaws: s
       <div className="dmg-layer dmg-xray" aria-hidden="true">
         <Image src={flaws ?? clean} alt="" fill sizes="(max-width: 1080px) 100vw, 60vw" className={flaws ? "" : "dmg-filter"} />
         <span className="dmg-grid" />
-        {tags.map((t) => (
-          <span key={t.label} className={`dmg-tag ${t.tone} ${t.flip ? "flip" : ""}`} style={{ left: `${t.x}%`, top: `${t.y}%` }}>
-            <i />
+        {tags.map((t, i) => (
+          <span
+            key={t.label}
+            className={`dmg-tag ${t.tone} ${t.flip ? "flip" : ""}`}
+            style={{ ["--x" as string]: t.x, ["--y" as string]: t.y }}
+          >
+            <i>{i + 1}</i>
             <span>
               <b>{t.label}</b>
               {t.value}
@@ -72,6 +77,17 @@ export default function DamageSlider({ clean, flaws }: { clean: string; flaws: s
         className="dmg-range"
         aria-label="Drag to compare the showroom view with what our inspection finds"
       />
+    </div>
+    {/* The findings as a numbered list: always readable on a phone */}
+    <ol className="dmg-legend">
+      {tags.map((t, i) => (
+        <li key={t.label} className={t.tone}>
+          <i>{i + 1}</i>
+          <b>{t.label}</b>
+          <span>{t.value}</span>
+        </li>
+      ))}
+    </ol>
     </div>
   );
 }

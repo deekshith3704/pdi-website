@@ -21,7 +21,7 @@ export default function ModelExplorer({ src, zooms }: { src: string; zooms: Part
           <Image src={src} alt="PDI Pro inspection car, front three-quarter view" fill sizes="(max-width: 1080px) 100vw, 64vw" />
           <span className="model-scan" aria-hidden="true" />
         </div>
-        {keys.map((k) => {
+        {keys.map((k, i) => {
           const p = parts[k];
           return (
             <button
@@ -33,7 +33,7 @@ export default function ModelExplorer({ src, zooms }: { src: string; zooms: Part
               aria-pressed={active === k}
               aria-label={`${p.label}: show what we check`}
             >
-              <span className="spot-dot" />
+              <span className="spot-dot">{i + 1}</span>
               <span className="spot-label">{p.label}</span>
             </button>
           );
@@ -69,8 +69,8 @@ export default function ModelExplorer({ src, zooms }: { src: string; zooms: Part
       </div>
 
       <div className="model-chips" role="group" aria-label="Car parts">
-        {keys.map((k) => (
-          <button key={k} type="button" className={`chip ${active === k ? "is-active" : ""}`} onClick={() => setActive(active === k ? null : k)} aria-pressed={active === k}>
+        {keys.map((k, i) => (
+          <button key={k} type="button" className={`chip ${active === k ? "is-active" : ""}`} data-n={i + 1} onClick={() => setActive(active === k ? null : k)} aria-pressed={active === k}>
             {parts[k].label}
           </button>
         ))}

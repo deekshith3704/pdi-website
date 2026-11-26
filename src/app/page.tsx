@@ -39,9 +39,9 @@ const zooms: Partial<Record<PartKey, string>> = {
 
 /* Hero readouts sit on the X-ray car (anchor = % of the image). */
 const heroTags = [
-  { cls: "t-engine", x: 31, y: 47, title: "Engine", value: "28 / 28 checks", ok: "OK" },
-  { cls: "t-elec", x: 59, y: 64, title: "Electrics", value: "0 fault codes", ok: "OK" },
-  { cls: "t-brake", x: 47, y: 77, title: "Brakes", value: "Pads 9.2 mm", ok: "OK" },
+  { cls: "t-engine", x: 31, y: 47, title: "Engine", value: "28 / 28 checks", short: "28/28", ok: "OK" },
+  { cls: "t-elec", x: 59, y: 64, title: "Electrics", value: "0 fault codes", short: "0 codes", ok: "OK" },
+  { cls: "t-brake", x: 47, y: 77, title: "Brakes", value: "Pads 9.2 mm", short: "9.2 mm", ok: "OK" },
 ];
 
 function BookBtn({ label = "Book Your PDI", className = "" }: { label?: string; className?: string }) {
@@ -88,7 +88,7 @@ export default function Home() {
             </p>
             <div className="hero-actions">
               <BookBtn />
-              <a href="#report" className="btn btn-ghost">
+              <a href="#report" className="btn btn-ghost hero-sample">
                 See a sample report
               </a>
             </div>
@@ -109,6 +109,18 @@ export default function Home() {
               </div>
             ))}
           </div>
+
+          {/* Phone: the same readouts as a compact row under the car (floating cards don't fit) */}
+          <ul className="wrap hero-readouts" aria-label="Inspection readouts">
+            {heroTags.map((t) => (
+              <li key={t.title}>
+                <b>{t.title}</b>
+                <span>
+                  {t.short} <em>{t.ok}</em>
+                </span>
+              </li>
+            ))}
+          </ul>
 
           <div className="wrap hero-meta">
             <span>
