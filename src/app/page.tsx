@@ -1,6 +1,4 @@
 import Image from "next/image";
-import Header from "@/components/Header";
-import Logo from "@/components/Logo";
 import Icon, { ArrowCircle } from "@/components/Icon";
 import ModelExplorer from "@/components/ModelExplorer";
 import DamageSlider from "@/components/DamageSlider";
@@ -9,11 +7,10 @@ import ProcessRoad from "@/components/ProcessRoad";
 import ReportTablet from "@/components/ReportTablet";
 import LazyVideo from "@/components/LazyVideo";
 import Testimonials from "@/components/Testimonials";
-import BookingForm, { WaIcon } from "@/components/BookingForm";
-import MotionGate from "@/components/MotionGate";
-import ScanCursor from "@/components/ScanCursor";
+import BookingForm from "@/components/BookingForm";
+import Link from "next/link";
 import type { PartKey } from "@/lib/content";
-import { checkpointTicker, defaultWaMessage, faqs, features, nav, plans, services, site, stats, waLink } from "@/lib/content";
+import { checkpointTicker, faqs, features, plans, services, site, stats, waLink } from "@/lib/content";
 
 const rupee = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
@@ -24,10 +21,12 @@ const A = {
   whyClean: "/assets/why-clean.jpg",
   roadVideo: "/assets/road-loop-v3.mp4", // Blender render (design/pdi-scenes.blend, scene "Road"), stops cut out so the car never halts
   roadPoster: "/assets/road-poster-v2.jpg",
-  techVideo: "/assets/tech-portrait-v3.mp4",
-  techPoster: "/assets/tech-portrait-v2.jpg",
-  ctaVideo: "/assets/cta-drive-v3.mp4",
-  ctaPoster: "/assets/cta-drive-v2.jpg",
+  techVideo: "/assets/tech-portrait-v4.mp4",
+  techVideoSm: "/assets/tech-portrait-v4-sm.mp4",
+  techPoster: "/assets/tech-portrait-v4.jpg",
+  ctaVideo: "/assets/cta-drive-v4.mp4",
+  ctaVideoSm: "/assets/cta-drive-v4-sm.mp4",
+  ctaPoster: "/assets/cta-drive-v4.jpg",
 };
 
 const zooms: Partial<Record<PartKey, string>> = {
@@ -65,11 +64,9 @@ function Eyebrow({ n, children }: { n: string; children: React.ReactNode }) {
 }
 
 export default function Home() {
-  const wa = waLink(defaultWaMessage);
 
   return (
     <>
-      <Header />
       <main id="main">
         {/* ───────────── 01 HERO ───────────── */}
         <section className="hero" id="top">
@@ -244,16 +241,14 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ───────────── 05 INTERACTIVE CAR (full width) ───────────── */}
-        <section className="section section-model" id="model">
-          <div className="wrap model-head">
-            <div>
+        {/* ───────────── 05 INTERACTIVE CAR ───────────── */}
+        <section className="section" id="model">
+          <div className="wrap model-grid">
+            <div className="model-copy">
               <Eyebrow n="05">Explore the inspection</Eyebrow>
               <h2>Tap any part to see what we check.</h2>
+              <p className="lede">Six systems, 150+ checkpoints. Every finding is photographed, graded and added to your report.</p>
             </div>
-            <p className="lede">Six systems, 150+ checkpoints. Every finding is photographed, graded and added to your report.</p>
-          </div>
-          <div className="model-wide">
             <ModelExplorer src={A.modelCar} zooms={zooms} />
           </div>
         </section>
@@ -265,10 +260,10 @@ export default function Home() {
               <Eyebrow n="06">Sample PDI report</Eyebrow>
               <h2>Clear. Detailed. Easy to understand.</h2>
               <p className="lede">Every item graded pass, watch or fix, with a photo and a plain-English note you can forward straight to the showroom.</p>
-              <a href={waLink("Hi PDI Pro, please send me a sample inspection report.")} target="_blank" rel="noopener" className="btn btn-white">
+              <Link href="/sample-report" className="btn btn-white">
                 View sample report
                 <ArrowCircle />
-              </a>
+              </Link>
             </div>
             <ReportTablet car={A.whyClean} thumbs={[zooms.body!, zooms.tyres!, zooms.electronics!]} />
           </div>
@@ -277,7 +272,7 @@ export default function Home() {
         {/* ───────────── 07 WHY CHOOSE US ───────────── */}
         <section className="section section-photo" id="about">
           <div className="choose-photo" aria-hidden="true">
-            <LazyVideo src={A.techVideo} poster={A.techPoster} />
+            <LazyVideo src={A.techVideo} srcSmall={A.techVideoSm} poster={A.techPoster} />
           </div>
           <div className="wrap">
             <div className="choose-copy">
@@ -374,7 +369,7 @@ export default function Home() {
         {/* ───────────── CTA ───────────── */}
         <section className="cta" id="cta">
           <div className="cta-photo" aria-hidden="true">
-            <LazyVideo src={A.ctaVideo} poster={A.ctaPoster} />
+            <LazyVideo src={A.ctaVideo} srcSmall={A.ctaVideoSm} poster={A.ctaPoster} />
           </div>
           <div className="wrap">
             <div className="cta-copy">
@@ -389,60 +384,6 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="footer">
-        <div className="wrap footer-row">
-          <Logo />
-          <nav className="footer-nav" aria-label="Footer">
-            {nav.slice(0, 4).map((l) => (
-              <a key={l.href} href={l.href}>
-                {l.label}
-              </a>
-            ))}
-            <a href="#about">About</a>
-            <a href={wa} target="_blank" rel="noopener">
-              Contact
-            </a>
-          </nav>
-          <div className="footer-social">
-            <a href={site.social.instagram} aria-label="Instagram">
-              <Icon name="instagram" size={18} />
-            </a>
-            <a href={site.social.linkedin} aria-label="LinkedIn">
-              <Icon name="linkedin" size={18} />
-            </a>
-            <a href={site.social.youtube} aria-label="YouTube">
-              <Icon name="youtube" size={18} />
-            </a>
-          </div>
-          <a href="#top" className="round-btn" aria-label="Back to top">
-            <Icon name="up" size={16} />
-          </a>
-        </div>
-        <div className="wrap footer-base">
-          <p>© {new Date().getFullYear()} PDI Pro · {site.city}. Not affiliated with any car maker or dealer.</p>
-          <p>
-            <a href={wa} target="_blank" rel="noopener">
-              WhatsApp {site.phoneDisplay}
-            </a>{" "}
-            · <a href={`mailto:${site.email}`}>{site.email}</a>
-          </p>
-        </div>
-        <p className="footer-mark" aria-hidden="true">
-          PDI<span>PRO</span>
-        </p>
-      </footer>
-
-      <MotionGate />
-      <ScanCursor />
-
-      <div className="mobile-bar">
-        <a href="#book" className="btn btn-white">
-          Book Your PDI
-        </a>
-        <a href={wa} target="_blank" rel="noopener" className="btn btn-wa">
-          <WaIcon /> WhatsApp
-        </a>
-      </div>
     </>
   );
 }

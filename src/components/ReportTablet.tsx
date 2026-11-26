@@ -13,7 +13,7 @@ const rows: { t: string; s: "ok" | "bad" | "warn"; note: string }[] = [
   { t: "Interior & AC", s: "ok", note: "26/26" },
 ];
 const TOTAL = 152;
-const PASSED = 146;
+const PASSED = 149; // matches /sample-report: 1 fix + 2 watch out of 152
 
 /** The report writes itself when it scrolls into view. */
 export default function ReportTablet({ car, thumbs }: { car: string; thumbs: string[] }) {

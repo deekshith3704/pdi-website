@@ -2,27 +2,32 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** Muted loop video that downloads only when it comes near the viewport; poster shows until then. */
-export default function LazyVideo({ src, poster }: { src: string; poster: string }) {
+/**
+ * Muted loop video. The poster (its first frame) shows straight away; the video itself starts
+ * downloading while it is still ~2 screens away, so it is already playing when it scrolls into view.
+ * Phones get the smaller `srcSmall` file.
+ */
+export default function LazyVideo({ src, srcSmall, poster }: { src: string; srcSmall?: string; poster: string }) {
   const ref = useRef<HTMLVideoElement>(null);
-  const [load, setLoad] = useState(false);
+  const [url, setUrl] = useState<string>();
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const pick = () => (srcSmall && window.matchMedia("(max-width: 760px)").matches ? srcSmall : src);
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting && !reduce) {
-          setLoad(true);
+        if (e.isIntersecting) {
+          setUrl(pick());
           io.disconnect();
         }
       },
-      { rootMargin: "400px 0px" },
+      { rootMargin: "1600px 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [src, srcSmall]);
 
-  return <video ref={ref} src={load ? src : undefined} poster={poster} autoPlay muted loop playsInline preload="none" aria-hidden="true" />;
+  return <video ref={ref} src={url} poster={poster} autoPlay muted loop playsInline preload="auto" aria-hidden="true" />;
 }
