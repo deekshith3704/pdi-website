@@ -9,7 +9,7 @@ import { nav } from "@/lib/content";
 export default function Header() {
   const path = usePathname();
   const home = path === "/";
-  const book = home ? "#book" : "/contact";
+  const book = "/contact";
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 

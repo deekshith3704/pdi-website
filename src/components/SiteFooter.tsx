@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import Icon from "./Icon";
 import { WaIcon } from "./BookingForm";
@@ -9,9 +8,8 @@ import { defaultWaMessage, nav, site, waLink } from "@/lib/content";
 
 /** Footer + phone booking bar, shared by every page. */
 export default function SiteFooter() {
-  const home = usePathname() === "/";
   const wa = waLink(defaultWaMessage);
-  const book = home ? "#book" : "/contact";
+  const book = "/contact";
 
   return (
     <>

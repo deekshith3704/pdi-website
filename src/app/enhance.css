@@ -50,14 +50,14 @@
 .big-number {
   position: relative;
   overflow: hidden;
-  padding: clamp(56px, 8vw, 110px) 0 clamp(36px, 5vw, 60px);
+  padding: clamp(44px, 6vw, 80px) 0 clamp(28px, 4vw, 44px);
   background: #050506;
   border-top: 1px solid var(--line);
 }
 .big-number-inner {
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 24px 48px;
   flex-wrap: wrap;
 }
@@ -68,7 +68,7 @@
   font-stretch: 125%;
   font-variation-settings: "wdth" 125;
   font-weight: 800;
-  font-size: clamp(112px, 22vw, 340px);
+  font-size: clamp(72px, 11vw, 168px);
   line-height: 0.8;
   letter-spacing: -0.05em;
   color: transparent;
@@ -103,7 +103,9 @@
   }
 }
 .big-number-copy {
-  margin: 0 0 0.6em;
+  margin: 0 0 0.35em;
+  padding-left: clamp(0px, 2vw, 28px);
+  border-left: 1px solid var(--line-2);
   max-width: 22ch;
   font-size: clamp(18px, 1.8vw, 24px);
   line-height: 1.35;
@@ -115,7 +117,7 @@
 }
 
 .ticker {
-  margin-top: clamp(36px, 5vw, 64px);
+  margin-top: clamp(28px, 4vw, 44px);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   overflow: hidden;
@@ -514,5 +516,39 @@
   .t-brake .hero-tag-card {
     right: 190px;
     top: -6px;
+  }
+}
+
+/* ── Road video: no CSS masks on the playing video (phones re-composite them every frame).
+   The same edge fades come from two static gradient overlays in the section colour. ── */
+.road3d-stage,
+.road3d-stage video {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+.road3d-stage video {
+  transform: translateZ(0);
+}
+.road3d-stage::before,
+.road3d-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.road3d-stage::before {
+  background: linear-gradient(90deg, #030304 0, transparent 6%, transparent 94%, #030304 100%);
+}
+.road3d-stage::after {
+  background: linear-gradient(180deg, #030304 0, transparent 10%, transparent 82%, #030304 100%);
+}
+.road3d-pin {
+  z-index: 2;
+}
+@media (max-width: 760px) {
+  .big-number-copy {
+    border-left: 0;
+    padding-left: 0;
   }
 }

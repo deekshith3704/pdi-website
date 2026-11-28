@@ -5,68 +5,77 @@ import { steps } from "@/lib/content";
 
 /**
  * 3D road rendered in Blender (design/pdi-scenes.blend, scene "Road").
- * The car drives the whole road without stopping (road-loop-v3.mp4 is the v2 render with the
- * four stops cut out). Positions are where it passes each step; `at` is when, in the v3 timeline.
- * Each step glows ("now") for PASS seconds as the car drives past, and stays lit until the loop restarts.
+ * road-loop-v4 is a re-render with the car on one steady drive (no easing in and out of
+ * each step, which read as stutter). Positions are where it passes each step; `at` is when.
+ * Each step glows ("now") briefly as the car drives past and stays lit until the loop restarts.
  */
 const PASS = 0.6;
 const STOPS = [
-  { x: 12.4, y: 66.87, at: 1.71 },
-  { x: 40.73, y: 71.78, at: 3.46 },
-  { x: 62.66, y: 48.46, at: 5.21 },
-  { x: 88.85, y: 35.77, at: 6.96 },
+  { x: 12.4, y: 66.87, at: 1.25 },
+  { x: 40.73, y: 71.78, at: 2.75 },
+  { x: 62.66, y: 48.46, at: 4.17 },
+  { x: 88.85, y: 35.77, at: 5.58 },
 ];
 
-export default function ProcessRoad({ video, poster }: { video: string; poster: string }) {
+type FrameVideo = HTMLVideoElement & {
+  requestVideoFrameCallback?: (cb: () => void) => number;
+  cancelVideoFrameCallback?: (id: number) => void;
+};
+
+export default function ProcessRoad({ video, videoSmall, poster }: { video: string; videoSmall?: string; poster: string }) {
   const wrap = useRef<HTMLDivElement>(null);
-  const vid = useRef<HTMLVideoElement>(null);
-  const [load, setLoad] = useState(false);
+  const vid = useRef<FrameVideo>(null);
+  const [src, setSrc] = useState<string>();
   const [reached, setReached] = useState(-1);
   const [stopped, setStopped] = useState(-1);
 
-  // Load and play only near the viewport; pause when scrolled away.
+  // Pick the file for this screen and load it shortly before it scrolls in; pause when away.
   useEffect(() => {
     const box = wrap.current;
     const v = vid.current;
     if (!box || !v) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const r = requestAnimationFrame(() => setReached(3));
+      return () => cancelAnimationFrame(r);
+    }
+    const file = videoSmall && window.matchMedia("(max-width: 760px)").matches ? videoSmall : video;
     const io = new IntersectionObserver(
       ([e]) => {
-        if (reduce) return;
         if (e.isIntersecting) {
-          setLoad(true);
+          setSrc(file);
           v.play().catch(() => {});
         } else {
           v.pause();
         }
       },
-      { rootMargin: "200px 0px" },
+      { rootMargin: "600px 0px" },
     );
     io.observe(box);
-    if (reduce) {
-      const r = requestAnimationFrame(() => setReached(3));
-      return () => {
-        io.disconnect();
-        cancelAnimationFrame(r);
-      };
-    }
     return () => io.disconnect();
-  }, []);
+  }, [video, videoSmall]);
 
-  // Start playback once the source is attached (play() before that does nothing).
+  // Start playback once the source is attached.
   useEffect(() => {
     const v = vid.current;
-    if (!v || !load) return;
-    v.load();
+    if (!v || !src) return;
     v.play().catch(() => {});
-  }, [load]);
+  }, [src]);
 
-  // Light each step when the car reaches it in the video.
+  // Light each step when the car reaches it. Runs once per decoded video frame
+  // (requestVideoFrameCallback) instead of every screen refresh; falls back to rAF.
   useEffect(() => {
     const v = vid.current;
-    if (!v || !load) return;
-    let raf = 0;
-    const tick = () => {
+    if (!v || !src) return;
+    let id = 0;
+    let stop = false;
+    let pending = false; // one callback chain at a time, even if "play" fires again
+    const useFrames = typeof v.requestVideoFrameCallback === "function";
+    const schedule = () => {
+      if (stop || v.paused || pending) return;
+      pending = true;
+      id = useFrames ? v.requestVideoFrameCallback!(tick) : requestAnimationFrame(tick);
+    };
+    const update = () => {
       const t = v.currentTime;
       let n = -1;
       STOPS.forEach((s, i) => {
@@ -75,34 +84,30 @@ export default function ProcessRoad({ video, poster }: { video: string; poster: 
       setReached((prev) => (prev === n ? prev : n));
       const k = STOPS.findIndex((st) => t >= st.at - 0.15 && t <= st.at + PASS);
       setStopped((prev) => (prev === k ? prev : k));
-      raf = v.paused ? 0 : requestAnimationFrame(tick);
     };
-    // Only poll while the video is actually playing (it pauses off-screen).
-    const start = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(tick);
+    const tick = () => {
+      pending = false;
+      update();
+      schedule();
     };
-    v.addEventListener("play", start);
-    start();
+    // Backup: timeupdate fires a few times a second even if frame callbacks stall.
+    const onTime = update;
+    v.addEventListener("play", schedule);
+    v.addEventListener("timeupdate", onTime);
+    schedule();
     return () => {
-      cancelAnimationFrame(raf);
-      v.removeEventListener("play", start);
+      stop = true;
+      if (useFrames) v.cancelVideoFrameCallback?.(id);
+      else cancelAnimationFrame(id);
+      v.removeEventListener("play", schedule);
+      v.removeEventListener("timeupdate", onTime);
     };
-  }, [load]);
+  }, [src]);
 
   return (
     <div className="road3d" ref={wrap}>
       <div className="road3d-stage">
-        <video
-          ref={vid}
-          src={load ? video : undefined}
-          poster={poster}
-          muted
-          loop
-          playsInline
-          preload="none"
-          aria-hidden="true"
-        />
+        <video ref={vid} src={src} poster={poster} muted loop playsInline preload="none" aria-hidden="true" />
         {STOPS.map((s, i) => (
           <span
             key={i}

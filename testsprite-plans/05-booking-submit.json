@@ -1,0 +1,7 @@
+{"projectId":"88eaccd6-3e31-48e0-a8f8-7dc5cda0ec50","type":"frontend","name":"Contact — valid booking opens WhatsApp and confirms","planSteps":[
+{"type":"action","description":"Navigate to /contact"},
+{"type":"action","description":"Type \"Test Buyer\" into the Your name field and \"Hyundai Creta SX\" into the Car model field"},
+{"type":"action","description":"Set the Delivery date field to a date 7 days from today and choose \"Kondapur\" in the Dealer area dropdown"},
+{"type":"action","description":"Click the \"Send booking on WhatsApp\" button"},
+{"type":"assertion","description":"None of the field error messages (\"Please enter your name.\", \"Which car are you taking delivery of?\", \"Pick your delivery date.\") are visible"},
+{"type":"assertion","description":"The status text below the button reads \"WhatsApp opened with your details. Press send there and we will confirm your slot.\" (apostrophe variants allowed) OR a new tab/window to a wa.me URL was opened"}]}

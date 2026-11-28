@@ -1,0 +1,10 @@
+{"projectId":"88eaccd6-3e31-48e0-a8f8-7dc5cda0ec50","type":"frontend","name":"Header navigation reaches every inner page","planSteps":[
+{"type":"action","description":"Navigate to / and click the \"How it works\" link in the header navigation"},
+{"type":"assertion","description":"URL path is /how-it-works and the h1 contains \"four steps\""},
+{"type":"action","description":"Click the \"Sample report\" link in the header navigation"},
+{"type":"assertion","description":"URL path is /sample-report and the h1 contains \"lands on your WhatsApp\""},
+{"type":"action","description":"Click the \"Guides\" link in the header navigation"},
+{"type":"assertion","description":"URL path is /guides and the h1 contains \"Know what to check\""},
+{"type":"action","description":"Click the \"About\" link in the header navigation"},
+{"type":"assertion","description":"URL path is /about and the h1 contains \"We work for the buyer\""},
+{"type":"assertion","description":"The \"About\" nav link has aria-current=\"page\" and no other main nav link does"}]}

@@ -69,7 +69,7 @@ export default function HowItWorks() {
 
       <section className="section page-road" aria-label="The four steps">
         <div className="wrap">
-          <ProcessRoad video="/assets/road-loop-v3.mp4" poster="/assets/road-poster-v2.jpg" />
+          <ProcessRoad video="/assets/road-loop-v4.mp4" videoSmall="/assets/road-loop-v4-sm.mp4" poster="/assets/road-poster-v4.jpg" />
         </div>
       </section>
 

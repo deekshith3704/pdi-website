@@ -1,0 +1,5 @@
+{"projectId":"88eaccd6-3e31-48e0-a8f8-7dc5cda0ec50","type":"frontend","name":"How it works — FAQ items expand","planSteps":[
+{"type":"action","description":"Navigate to /how-it-works and scroll to the FAQ list"},
+{"type":"assertion","description":"An FAQ question \"Will the dealer allow an inspection?\" is visible and its answer text is hidden"},
+{"type":"action","description":"Click the question \"Will the dealer allow an inspection?\""},
+{"type":"assertion","description":"The details element for that question is open and its answer paragraph is now visible below the question"}]}

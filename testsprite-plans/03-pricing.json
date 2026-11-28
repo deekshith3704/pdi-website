@@ -1,0 +1,4 @@
+{"projectId":"88eaccd6-3e31-48e0-a8f8-7dc5cda0ec50","type":"frontend","name":"Home — pricing shows three fixed-price plans","planSteps":[
+{"type":"action","description":"Navigate to / and scroll to the section with heading \"One fixed price. Pay after the inspection.\""},
+{"type":"assertion","description":"Exactly three plan cards are visible, named Essential, Complete and Premium"},
+{"type":"assertion","description":"The prices shown are ₹999 for Essential, ₹1,499 for Complete and ₹2,499 for Premium"}]}

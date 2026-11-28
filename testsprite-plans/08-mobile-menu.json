@@ -1,0 +1,7 @@
+{"projectId":"88eaccd6-3e31-48e0-a8f8-7dc5cda0ec50","type":"frontend","name":"Mobile — menu button opens and closes the nav","planSteps":[
+{"type":"action","description":"Set the viewport to 390x844 (mobile) and navigate to /"},
+{"type":"assertion","description":"A button with aria-label \"Open menu\" is visible in the header"},
+{"type":"action","description":"Click the \"Open menu\" button"},
+{"type":"assertion","description":"The mobile menu is visible and shows links Home, How it works, Sample report, Guides, About, Contact and a \"Book Your PDI\" link; the button aria-label is now \"Close menu\""},
+{"type":"action","description":"Click the \"Guides\" link in the mobile menu"},
+{"type":"assertion","description":"URL path is /guides and the mobile menu is no longer visible"}]}

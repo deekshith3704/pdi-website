@@ -7,7 +7,7 @@ import ProcessRoad from "@/components/ProcessRoad";
 import ReportTablet from "@/components/ReportTablet";
 import LazyVideo from "@/components/LazyVideo";
 import Testimonials from "@/components/Testimonials";
-import BookingForm from "@/components/BookingForm";
+import { WaIcon } from "@/components/BookingForm";
 import Link from "next/link";
 import type { PartKey } from "@/lib/content";
 import { checkpointTicker, faqs, features, plans, services, site, stats, waLink } from "@/lib/content";
@@ -19,8 +19,9 @@ const A = {
   xray: "/assets/model-xray.jpg",
   modelCar: "/assets/report-car.jpg",
   whyClean: "/assets/why-clean.jpg",
-  roadVideo: "/assets/road-loop-v3.mp4", // Blender render (design/pdi-scenes.blend, scene "Road"), stops cut out so the car never halts
-  roadPoster: "/assets/road-poster-v2.jpg",
+  roadVideo: "/assets/road-loop-v4.mp4", // Blender render (design/pdi-scenes.blend, scene "Road"), car on one steady drive
+  roadVideoSm: "/assets/road-loop-v4-sm.mp4",
+  roadPoster: "/assets/road-poster-v4.jpg",
   techVideo: "/assets/tech-portrait-v4.mp4",
   techVideoSm: "/assets/tech-portrait-v4-sm.mp4",
   techPoster: "/assets/tech-portrait-v4.jpg",
@@ -47,10 +48,10 @@ const heroTags = [
 
 function BookBtn({ label = "Book Your PDI", className = "" }: { label?: string; className?: string }) {
   return (
-    <a href="#book" className={`btn btn-white ${className}`}>
+    <Link href="/contact" className={`btn btn-white ${className}`}>
       {label}
       <ArrowCircle />
-    </a>
+    </Link>
   );
 }
 
@@ -175,7 +176,7 @@ export default function Home() {
               </div>
               <BookBtn />
             </div>
-            <ProcessRoad video={A.roadVideo} poster={A.roadPoster} />
+            <ProcessRoad video={A.roadVideo} videoSmall={A.roadVideoSm} poster={A.roadPoster} />
           </div>
         </section>
 
@@ -327,15 +328,10 @@ export default function Home() {
                       </li>
                     ))}
                   </ul>
-                  <a
-                    href={waLink(`Hi PDI Pro, I'd like to book the ${p.name} inspection (${rupee(p.price)}) in ${site.city}.`)}
-                    target="_blank"
-                    rel="noopener"
-                    className={`btn btn-block ${p.featured ? "btn-white" : "btn-outline"}`}
-                  >
+                  <Link href={`/contact?plan=${p.name}`} className={`btn btn-block ${p.featured ? "btn-white" : "btn-outline"}`}>
                     Book {p.name}
                     {p.featured && <ArrowCircle />}
-                  </a>
+                  </Link>
                 </article>
               ))}
             </div>
@@ -347,7 +343,7 @@ export default function Home() {
           <div className="wrap book-grid">
             <div>
               <Eyebrow n="10">Book your inspection</Eyebrow>
-              <h2>Tell us the car. We&apos;ll handle the rest.</h2>
+              <h2>Questions before you book?</h2>
               <div className="faq">
                 {faqs.map((f) => (
                   <details key={f.q}>
@@ -360,8 +356,41 @@ export default function Home() {
                 ))}
               </div>
             </div>
-            <div className="book-card">
-              <BookingForm />
+            <div className="book-cta">
+              <div className="book-cta-head">
+                <p className="book-cta-kicker">Ready when you are</p>
+                <h3>Book your inspection in under a minute.</h3>
+                <p className="book-cta-text">Share your car, dealership and delivery date. We confirm the slot on WhatsApp.</p>
+              </div>
+              <ul className="book-cta-facts">
+                <li>
+                  <b>₹0</b>
+                  <span>upfront, pay after</span>
+                </li>
+                <li>
+                  <b>2 hr</b>
+                  <span>photo report</span>
+                </li>
+                <li>
+                  <b>All</b>
+                  <span>brands &amp; EVs</span>
+                </li>
+              </ul>
+              <Link href="/contact" className="btn btn-white btn-lg btn-block book-cta-main">
+                Go to booking page
+                <ArrowCircle />
+              </Link>
+              <p className="book-cta-or">
+                <span>or reach us directly</span>
+              </p>
+              <div className="book-cta-alt">
+                <a href={waLink(`Hi PDI Pro, I'd like to book a pre-delivery inspection in ${site.city}.`)} target="_blank" rel="noopener">
+                  <WaIcon /> WhatsApp
+                </a>
+                <a href={`tel:+${site.whatsapp}`}>
+                  <Icon name="phone" size={16} /> Call {site.phoneDisplay}
+                </a>
+              </div>
             </div>
           </div>
         </section>

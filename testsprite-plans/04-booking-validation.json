@@ -1,0 +1,7 @@
+{"projectId":"88eaccd6-3e31-48e0-a8f8-7dc5cda0ec50","type":"frontend","name":"Contact — empty booking form shows field errors","planSteps":[
+{"type":"action","description":"Navigate to /contact"},
+{"type":"action","description":"Without filling any field, click the \"Send booking on WhatsApp\" button"},
+{"type":"assertion","description":"The error text \"Please enter your name.\" is shown under the Your name field"},
+{"type":"assertion","description":"The error text \"Which car are you taking delivery of?\" is shown under the Car model field"},
+{"type":"assertion","description":"The error text \"Pick your delivery date.\" is shown under the Delivery date field"},
+{"type":"assertion","description":"The URL is still /contact (no navigation happened)"}]}

@@ -1,0 +1,6 @@
+{"projectId":"88eaccd6-3e31-48e0-a8f8-7dc5cda0ec50","type":"frontend","name":"Guides — list shows 4 guides and opens one","planSteps":[
+{"type":"action","description":"Navigate to /guides"},
+{"type":"assertion","description":"Four guide cards are listed, linking to /guides/new-car-delivery-checklist, /guides/how-to-read-tyre-dot-date, /guides/can-the-dealer-refuse-a-pdi and /guides/ev-pre-delivery-inspection"},
+{"type":"action","description":"Click the guide card titled \"How to read the DOT date on your new car's tyres\""},
+{"type":"assertion","description":"URL path is /guides/how-to-read-tyre-dot-date and the h1 reads \"How to read the DOT date on your new car's tyres\""},
+{"type":"assertion","description":"The article body contains at least one h2 subheading and the page shows links to other guides"}]}

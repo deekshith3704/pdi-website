@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { plans, site, waLink } from "@/lib/content";
 
 type Errors = Partial<Record<"name" | "car" | "date", string>>;
@@ -8,6 +8,17 @@ type Errors = Partial<Record<"name" | "car" | "date", string>>;
 export default function BookingForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Pricing cards link here as /contact?plan=Essential: pre-select that plan.
+  useEffect(() => {
+    const want = new URLSearchParams(window.location.search).get("plan");
+    if (!want || !formRef.current) return;
+    const radios = formRef.current.querySelectorAll<HTMLInputElement>('input[name="plan"]');
+    radios.forEach((r) => {
+      if (r.value.startsWith(`${want} `)) r.checked = true;
+    });
+  }, []);
   const today = new Date().toISOString().slice(0, 10);
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -39,7 +50,7 @@ export default function BookingForm() {
   }
 
   return (
-    <form className="form" onSubmit={onSubmit} noValidate>
+    <form className="form" ref={formRef} onSubmit={onSubmit} noValidate>
       <div className="field">
         <label htmlFor="f-name">Your name</label>
         <input id="f-name" name="name" autoComplete="name" aria-invalid={!!errors.name} aria-describedby="e-name" />

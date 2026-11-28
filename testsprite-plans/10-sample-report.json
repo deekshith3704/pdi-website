@@ -1,0 +1,5 @@
+{"projectId":"88eaccd6-3e31-48e0-a8f8-7dc5cda0ec50","type":"frontend","name":"Sample report — page content and booking CTA","planSteps":[
+{"type":"action","description":"Navigate to /sample-report"},
+{"type":"assertion","description":"The h1 contains \"This is what lands on your WhatsApp\""},
+{"type":"assertion","description":"The page contains at least one link whose href is /contact or starts with https://wa.me/"},
+{"type":"assertion","description":"No visible image on the page is broken (every visible img has loaded with a non-zero natural width)"}]}

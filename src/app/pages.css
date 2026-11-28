@@ -984,3 +984,177 @@ a.ct-card:hover {
     justify-self: start;
   }
 }
+
+/* ── Home: booking card that sends visitors to /contact ── */
+.book-cta {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  overflow: hidden;
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background:
+    radial-gradient(90% 60% at 100% 0%, rgba(255, 154, 74, 0.16), transparent 65%),
+    linear-gradient(180deg, #17181c, #111215);
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.book-cta-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber-2);
+}
+.book-cta-kicker::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+}
+.book-cta-head h3 {
+  margin-top: 14px;
+  max-width: 16ch;
+  font-size: clamp(24px, 2.3vw, 31px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.book-cta-text {
+  margin-top: 12px;
+  max-width: 40ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.book-cta-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 26px 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.book-cta-facts li {
+  display: grid;
+  gap: 4px;
+  padding: 16px 14px;
+}
+.book-cta-facts li + li {
+  border-left: 1px solid var(--line);
+}
+.book-cta-facts li:first-child {
+  padding-left: 0;
+}
+.book-cta-facts b {
+  font-family: var(--f-display);
+  font-size: 22px;
+  font-weight: 700;
+  font-stretch: 120%;
+  font-variation-settings: "wdth" 120;
+  letter-spacing: -0.03em;
+}
+.book-cta-facts span {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.book-cta-main {
+  transition: transform 160ms var(--ease-out), box-shadow 200ms ease;
+}
+.book-cta-main:active {
+  transform: scale(0.97);
+}
+.book-cta-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 12px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.book-cta-or::before,
+.book-cta-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.book-cta-alt {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.book-cta-alt a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  font-size: 14px;
+  font-weight: 600;
+  color: #e6e8eb;
+  white-space: nowrap;
+  transition: transform 160ms var(--ease-out), border-color 200ms ease, background-color 200ms ease;
+}
+.book-cta-alt a:first-child svg {
+  color: var(--wa);
+}
+.book-cta-alt a:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .book-cta-alt a:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+    background-color: rgba(255, 255, 255, 0.04);
+  }
+}
+@media (max-width: 420px) {
+  .book-cta-alt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .book-cta-facts li {
+    padding: 14px 8px;
+  }
+}
+
+/* ── Booking form: every control the same height, custom select arrow ── */
+.field input,
+.field select {
+  height: 52px;
+  min-height: 52px;
+  line-height: 1.2;
+}
+.field select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23a3a8b0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 14px;
+  cursor: pointer;
+}
+.field input[type="date"] {
+  display: flex;
+  align-items: center;
+}
+.field input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+  cursor: pointer;
+}
+.field-row {
+  align-items: start;
+}
+.plan-opt span {
+  transition: border-color 200ms ease, background-color 200ms ease, color 200ms ease;
+}

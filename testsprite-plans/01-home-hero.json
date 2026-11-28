@@ -1,0 +1,7 @@
+{"projectId":"88eaccd6-3e31-48e0-a8f8-7dc5cda0ec50","type":"frontend","name":"Home — hero, nav and Book PDI CTA render","planSteps":[
+{"type":"action","description":"Navigate to / (the home page)"},
+{"type":"assertion","description":"The page has an h1 containing the text \"Drive confidently\""},
+{"type":"assertion","description":"The header main navigation shows links labelled Home, How it works, Sample report, Guides, About and Contact"},
+{"type":"assertion","description":"The header contains a \"Book PDI\" link whose href is /contact"},
+{"type":"action","description":"Click the \"Book PDI\" link in the header"},
+{"type":"assertion","description":"The URL path is /contact and an h1 containing \"Book an inspection\" is visible"}]}
